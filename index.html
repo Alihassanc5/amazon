@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FF9900" />
+  <meta name="description" content="Amazon UK Job Links Manager" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Amazon UK Jobs</title>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__inner">
+      <div class="header__logo" aria-label="Amazon UK Jobs">
+        <svg class="logo-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="6" fill="#FF9900"/>
+          <text x="18" y="25" text-anchor="middle" fill="#0F1111" font-size="20" font-weight="800" font-family="'Segoe UI',system-ui,sans-serif">a</text>
+        </svg>
+        <span class="logo-text">amazon <span class="logo-jobs">jobs</span></span>
+      </div>
+      <button class="btn btn--primary" id="openModalBtn">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Add City
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="search-wrap">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <circle cx="6.5" cy="6.5" r="5" stroke="#9E9E9E" stroke-width="1.5"/>
+        <path d="M10.5 10.5L14 14" stroke="#9E9E9E" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="Search cities… (press / to focus)"
+        aria-label="Search cities"
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </div>
+
+    <section id="cityGrid" class="city-grid" aria-label="City list"></section>
+
+    <div id="emptyState" class="empty-state hidden" aria-live="polite">
+      <div class="empty-state__icon" aria-hidden="true">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+          <rect width="56" height="56" rx="14" fill="#232F3E"/>
+          <path d="M18 38c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="#FF9900" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="28" cy="22" r="6" stroke="#FF9900" stroke-width="2"/>
+        </svg>
+      </div>
+      <p class="empty-state__title" id="emptyTitle">No cities yet</p>
+      <p class="empty-state__sub" id="emptySubtitle">Click <strong>+ Add City</strong> to get started.</p>
+    </div>
+
+  </main>
+
+  <!-- Add City Modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__backdrop" id="modalBackdrop"></div>
+    <div class="modal__box">
+      <div class="modal__header">
+        <h2 id="modalTitle" class="modal__title">Add City</h2>
+        <button class="btn btn--close" id="closeModalBtn" aria-label="Close dialog">&times;</button>
+      </div>
+      <form id="addCityForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="cityName">City Name</label>
+          <input
+            type="text"
+            id="cityName"
+            class="form-input"
+            placeholder="e.g. London"
+            required
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+          />
+          <span class="field-error" id="cityNameError" role="alert"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cityCode">Job Code <span class="form-hint">(numbers only)</span></label>
+          <input
+            type="text"
+            id="cityCode"
+            class="form-input"
+            placeholder="e.g. 1234567"
+            required
+            inputmode="numeric"
+            pattern="[0-9]+"
+            autocomplete="off"
+          />
+          <span class="field-error" id="cityCodeError" role="alert"></span>
+        </div>
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save City</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
