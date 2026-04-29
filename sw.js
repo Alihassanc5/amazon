@@ -1,4 +1,4 @@
-const CACHE_NAME = 'amazon-jobs-v1';
+const CACHE_NAME = 'amazon-jobs-v2';
 const APP_SHELL = [
   './index.html',
   './style.css',
