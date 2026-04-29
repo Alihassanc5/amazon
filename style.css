@@ -2,7 +2,8 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html {
   height: 100%;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: hidden;
 }
 a { text-decoration: none; }
 button { font-family: inherit; }
@@ -37,9 +38,13 @@ body {
   background: var(--bg);
   color: var(--text);
   height: 100%;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: hidden;
   position: fixed;
-  width: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   display: flex;
   flex-direction: column;
   line-height: 1.5;
@@ -208,10 +213,7 @@ body {
   padding-top: 1.25rem;
   padding-bottom: 1rem;
   margin-bottom: 0.5rem;
-  margin-left: -1.25rem;
-  margin-right: -1.25rem;
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
+  max-width: 100%;
 }
 
 .search-icon {
@@ -251,8 +253,9 @@ body {
 /* ─── City Grid ───────────────────────────────────────────────── */
 .city-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 1rem;
+  max-width: 100%;
 }
 
 /* ─── City Card ───────────────────────────────────────────────── */
@@ -266,6 +269,9 @@ body {
   gap: 0.8rem;
   transition: border-color var(--t), transform var(--t), box-shadow var(--t);
   box-shadow: var(--shadow-card);
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .city-card:hover {
@@ -519,12 +525,6 @@ body {
 @media (max-width: 600px) {
   .header__inner { padding: 0 1rem; }
   .container { padding: 1rem 1rem 2rem; }
-  .search-wrap {
-    margin-left: -1rem;
-    margin-right: -1rem;
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
   .logo-text { font-size: 1.05rem; }
   .city-grid { grid-template-columns: 1fr; }
   .modal__box { padding: 1.25rem; border-radius: var(--radius-md); }
