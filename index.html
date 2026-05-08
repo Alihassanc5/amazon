@@ -23,10 +23,13 @@
         </svg>
         <span class="logo-text">amazon <span class="logo-jobs">jobs</span></span>
       </div>
-      <button class="btn btn--primary" id="openModalBtn">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        Add City
-      </button>
+      <div class="header__actions">
+        <button class="btn btn--ghost" id="adminBtn">Admin</button>
+        <button class="btn btn--primary hidden" id="openModalBtn">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Add City
+        </button>
+      </div>
     </div>
   </header>
 
@@ -109,8 +112,37 @@
     </div>
   </div>
 
+  <!-- Admin Login Modal -->
+  <div id="adminModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal__backdrop" id="adminModalBackdrop"></div>
+    <div class="modal__box">
+      <div class="modal__header">
+        <h2 id="adminModalTitle" class="modal__title">Admin Login</h2>
+        <button class="btn btn--close" id="closeAdminModalBtn" aria-label="Close dialog">&times;</button>
+      </div>
+      <form id="adminLoginForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="adminPassword">Password</label>
+          <input
+            type="password"
+            id="adminPassword"
+            class="form-input"
+            placeholder="••••••••"
+            required
+            autocomplete="current-password"
+          />
+          <span class="field-error" id="adminLoginError" role="alert"></span>
+        </div>
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost" id="cancelAdminModalBtn">Cancel</button>
+          <button type="submit" class="btn btn--primary">Login</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="false"></div>
 
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
