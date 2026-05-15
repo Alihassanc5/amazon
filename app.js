@@ -24,7 +24,7 @@ let isAdmin = false;
 
 // ─── URL Builder ──────────────────────────────────────────────────
 function buildUrl(code) {
-  return `https://www.jobsatamazon.co.uk/application/uk/?CS=true&jobId=JOB-UK-0000000${code}&locale=en-GB&ssoEnabled=1#/pre-consent?CS=true&jobId=JOB-UK-0000000${code}&locale=en-GB&ssoEnabled=1`;
+  return `https://www.jobsatamazon.co.uk/application/uk/?CS=true&jobId=JOB-UK-0000000${code}&locale=en-GB&ssoEnabled=1#/consent?CS=true&jobId=JOB-UK-0000000${code}&locale=en-GB&ssoEnabled=1`;
 }
 
 function escapeHtml(str) {
